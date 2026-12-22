@@ -52,7 +52,7 @@ export interface SignSecureClientOptions {
 	 */
 	maxRetries?: number;
 	/**
-	 * `User-Agent` base token. Defaults to `signsecure-typescript/1.0.0`. Callers
+	 * `User-Agent` base token. Defaults to `signsecure-typescript/1.1.0`. Callers
 	 * may append a suffix; the base token is always present.
 	 */
 	userAgent?: string;

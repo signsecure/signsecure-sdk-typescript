@@ -29,7 +29,7 @@ import {
  *
  * @example
  * ```ts
- * import { SignSecureClient } from "@signsecure/sdk";
+ * import { SignSecureClient } from "@signsecure/sign-pad";
  *
  * const client = new SignSecureClient({ apiKey: "signsecure_..." });
  * // or, with SIGNSECURE_API_KEY set in the environment:
@@ -40,7 +40,7 @@ import {
  * ```
  */
 export class SignSecureClient {
-  /** The SDK semantic version (`1.0.0`), mirrored from {@link VERSION}. */
+  /** The SDK semantic version (`1.1.0`), mirrored from {@link VERSION}. */
   public static readonly VERSION = VERSION;
 
   /** Fully-resolved, validated configuration for this client. */

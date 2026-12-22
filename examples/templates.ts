@@ -5,7 +5,7 @@
  * Run with: `SIGNSECURE_API_KEY=signsecure_... npx tsx examples/templates.ts ./nda.pdf`
  */
 import { readFile } from "node:fs/promises";
-import { SignSecureClient } from "@signsecure/sdk";
+import { SignSecureClient } from "@signsecure/sign-pad";
 
 async function main(): Promise<void> {
   const pdfPath = process.argv[2] ?? "./nda.pdf";

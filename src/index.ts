@@ -1,6 +1,5 @@
 /**
- * `@signsecure/sdk` — the official TypeScript client for the SignSecure
- * e-signature REST API.
+ * `@signsecure/sign-pad` is the official TypeScript SDK for Sign-Pad by SignSecure.
  *
  * @packageDocumentation
  */

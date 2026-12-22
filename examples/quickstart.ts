@@ -3,10 +3,10 @@
  *
  * Run with: `SIGNSECURE_API_KEY=signsecure_... npx tsx examples/quickstart.ts`
  */
-import { SignSecureClient, VERSION } from "@signsecure/sdk";
+import { SignSecureClient, VERSION } from "@signsecure/sign-pad";
 
 async function main(): Promise<void> {
-  console.log(`Using @signsecure/sdk v${VERSION}`);
+  console.log(`Using @signsecure/sign-pad v${VERSION}`);
 
   // apiKey falls back to the SIGNSECURE_API_KEY environment variable.
   const client = new SignSecureClient({

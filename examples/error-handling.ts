@@ -16,7 +16,7 @@ import {
   ServerError,
   NetworkError,
   TimeoutError,
-} from "@signsecure/sdk";
+} from "@signsecure/sign-pad";
 
 async function main(): Promise<void> {
   const client = new SignSecureClient();

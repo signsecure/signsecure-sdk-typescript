@@ -3,7 +3,7 @@
  *
  * Run with: `SIGNSECURE_API_KEY=signsecure_... npx tsx examples/pagination.ts`
  */
-import { SignSecureClient } from "@signsecure/sdk";
+import { SignSecureClient } from "@signsecure/sign-pad";
 
 async function main(): Promise<void> {
   const client = new SignSecureClient();

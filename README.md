@@ -1,4 +1,4 @@
-# SignSecure TypeScript / JavaScript SDK for SignPad
+# Sign-Pad TypeScript and JavaScript SDK by SignSecure
 
 This server-side client targets [REST API v1](https://docs.signpad.signsecure.in/docs/api-reference).
 The default base URL is `https://api.signpad.signsecure.in/api/v1`.
@@ -7,11 +7,13 @@ Set `SIGNSECURE_API_KEY` in the server environment. Use a key issued for the sam
 
 ## Install
 
-Use Node.js 18 or later. From your application directory, install the ESM package from [npm](https://www.npmjs.com/package/@signsecure/sdk/v/1.0.0).
+Use Node.js 18 or later. From your application directory, install the ESM package from [npm](https://www.npmjs.com/package/@signsecure/sign-pad/v/1.1.0).
 
 ```bash
-npm install @signsecure/sdk@1.0.0
+npm install @signsecure/sign-pad@1.1.0
 ```
+
+Upgrading from `@signsecure/sdk`? Update your imports to `@signsecure/sign-pad`. The exported client and ESM usage are unchanged.
 
 ### Install from source
 
@@ -30,7 +32,7 @@ npm install ./signsecure-typescript
 ## Check your balance
 
 ```ts
-import { SignSecureClient } from "@signsecure/sdk";
+import { SignSecureClient } from "@signsecure/sign-pad";
 
 const client = new SignSecureClient();
 const credits = await client.credits.getBalance();
@@ -45,7 +47,7 @@ bound to a single scope. Check `context` for `personal`, `organization` or
 
 ## Send a document
 
-Follow the [full signing example](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.0.0/examples/full-signing-workflow.ts) with a test PDF. Set `SIGNER_EMAIL` to an address you control before running it.
+Follow the [full signing example](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.1.0/examples/full-signing-workflow.ts) with a test PDF. Set `SIGNER_EMAIL` to an address you control before running it.
 Sending can use credits and notify recipients. The upload helper creates a draft,
 then posts the signed form and PDF to storage. Send the draft only after the upload succeeds.
 
@@ -63,7 +65,7 @@ for operations available through REST.
 | `baseUrl`        | `string`                 | `https://api.signpad.signsecure.in/api/v1` | Use `http://localhost:3000/api/v1` for local dev.         |
 | `timeout`        | `number` (ms)            | `30000`                                  | Per-attempt timeout; exceeding it raises `TimeoutError`.    |
 | `maxRetries`     | `number`                 | `2`                                      | Up to 3 total attempts on transient GET failures.               |
-| `userAgent`      | `string`                 | `signsecure-typescript/1.0.0`            | Replaces the default token.                                  |
+| `userAgent`      | `string`                 | `signsecure-typescript/1.1.0`            | Replaces the default token.                                  |
 | `defaultHeaders` | `Record<string,string>`  | `{}`                                     | Applied to API requests. Cannot override `Authorization`. |
 | `fetch`          | `typeof fetch`           | global `fetch`                           | Inject a custom transport for testing.                      |
 
@@ -199,7 +201,7 @@ import {
   AuthenticationError,
   NotFoundError,
   RateLimitError,
-} from "@signsecure/sdk";
+} from "@signsecure/sign-pad";
 
 try {
   await client.envelopes.create({ fileName: "contract.pdf" });
@@ -274,9 +276,9 @@ This SDK follows [Semantic Versioning](https://semver.org/). The current version
 is exported as a constant:
 
 ```ts
-import { VERSION, SignSecureClient } from "@signsecure/sdk";
-console.log(VERSION);                 // "1.0.0"
-console.log(SignSecureClient.VERSION); // "1.0.0"
+import { VERSION, SignSecureClient } from "@signsecure/sign-pad";
+console.log(VERSION);                 // "1.1.0"
+console.log(SignSecureClient.VERSION); // "1.1.0"
 ```
 
 - **Major** — breaking changes to the public API.
@@ -285,8 +287,8 @@ console.log(SignSecureClient.VERSION); // "1.0.0"
 
 Unknown enum values returned by the API are preserved verbatim rather than
 causing errors, so a server adding a new enum member never breaks a released
-SDK. See [CHANGELOG.md](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.0.0/CHANGELOG.md) for release notes.
+SDK. See [CHANGELOG.md](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.1.0/CHANGELOG.md) for release notes.
 
 ## License
 
-[MIT](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.0.0/LICENSE) © SignSecure
+[MIT](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.1.0/LICENSE) © SignSecure

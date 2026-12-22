@@ -5,7 +5,7 @@
  * Set SIGNSECURE_API_KEY and SIGNER_EMAIL. Run `npx tsx examples/full-signing-workflow.ts ./contract.pdf`
  */
 import { readFile, writeFile } from "node:fs/promises";
-import { SignSecureClient } from "@signsecure/sdk";
+import { SignSecureClient } from "@signsecure/sign-pad";
 
 async function main(): Promise<void> {
   const pdfPath = process.argv[2] ?? "./contract.pdf";
