@@ -40,6 +40,8 @@ jobs:
         run: npm pack
 
   verify:
+    outputs:
+      published: ${{ steps.registry.outputs.published }}
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'signsecure/signsecure-sdk-typescript'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -64,7 +66,6 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-          registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - &setup-npm
         name: Install npm with staged publishing support
@@ -73,24 +74,48 @@ jobs:
         run: |
           npm install ./dist/signsecure-sign-pad-1.1.0.tgz --ignore-scripts --no-audit
           node --input-type=module -e 'import { VERSION } from "@signsecure/sign-pad"; if (VERSION !== "1.1.0") process.exit(1)'
-          npm stage publish ./dist/signsecure-sign-pad-1.1.0.tgz --access public --ignore-scripts --dry-run
+      - name: Check whether this version is already published
+        id: registry
+        run: |
+          node --input-type=module <<'JS'
+          import { createHash } from "node:crypto";
+          import { appendFileSync, readFileSync } from "node:fs";
+
+          const name = "@signsecure/sign-pad";
+          const version = "1.1.0";
+          const response = await fetch("https://registry.npmjs.org/@signsecure%2Fsign-pad", { redirect: "error" });
+          if (!response.ok) throw new Error("Cannot verify npm package status");
+          const metadata = await response.json();
+          if (metadata.name !== name || !metadata.versions) throw new Error("Unexpected npm response");
+          const published = Object.hasOwn(metadata.versions, version);
+          if (published) {
+            const release = metadata.versions[version];
+            const tarball = readFileSync("dist/signsecure-sign-pad-1.1.0.tgz");
+            const digest = "sha512-" + createHash("sha512").update(tarball).digest("base64");
+            if (release.name !== name || release.version !== version || release.dist.integrity !== digest) {
+              throw new Error("Published npm package differs from the reviewed release");
+            }
+            console.log("Published tarball matches the release. Skipping staging.");
+          }
+          appendFileSync(process.env.GITHUB_OUTPUT, "published=" + published + "\n");
+          JS
+      - name: Validate staging for a new version
+        if: steps.registry.outputs.published == 'false'
+        run: npm stage publish ./dist/signsecure-sign-pad-1.1.0.tgz --access public --ignore-scripts --dry-run
 
   stage:
     needs: [test, verify]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'signsecure/signsecure-sdk-typescript' && inputs.operation == 'stage'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'signsecure/signsecure-sdk-typescript' && inputs.operation == 'stage' && needs.verify.outputs.published == 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: npm-sign-pad
     concurrency: npm-release
     permissions:
       contents: read
+      id-token: write
     steps:
       - *release-files
       - *setup-node
       - *setup-npm
-      - name: Stage for a maintainer to review and approve on npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          : "${NODE_AUTH_TOKEN:?Missing environment secret NPM_TOKEN}"
-          npm stage publish ./dist/signsecure-sign-pad-1.1.0.tgz --access public --ignore-scripts
+      - name: Stage with npm trusted publishing for maintainer approval
+        run: npm stage publish ./dist/signsecure-sign-pad-1.1.0.tgz --access public --ignore-scripts
