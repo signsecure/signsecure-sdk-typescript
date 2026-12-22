@@ -1,0 +1,61 @@
+{
+	"name": "@signsecure/sdk",
+	"version": "1.0.0",
+	"description": "Official TypeScript SDK for the SignSecure e-signature REST API \u2014 create envelopes, upload PDFs, manage recipients and form fields, send for signing, and track progress.",
+	"license": "MIT",
+	"author": "SignSecure",
+	"homepage": "https://github.com/signsecure/signsecure-sdk-typescript#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/signsecure/signsecure-sdk-typescript.git"
+	},
+	"bugs": {
+		"url": "https://github.com/signsecure/signsecure-sdk-typescript/issues"
+	},
+	"keywords": [
+		"signsecure",
+		"esignature",
+		"e-signature",
+		"electronic-signature",
+		"digital-signature",
+		"pdf",
+		"envelopes",
+		"signing",
+		"api",
+		"sdk",
+		"client"
+	],
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"src",
+		"README.md",
+		"CHANGELOG.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+		"prepack": "npm run clean && npm run build"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"sideEffects": false,
+	"devDependencies": {
+		"typescript": "^7.0.2"
+	}
+}
