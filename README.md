@@ -7,13 +7,11 @@ Set `SIGNSECURE_API_KEY` in the server environment. Use a key issued for the sam
 
 ## Install
 
-Use Node.js 18 or later. Save [signsecure-sdk-1.0.0.tgz](https://github.com/signsecure/signsecure-sdk-typescript/releases/download/v1.0.0/signsecure-sdk-1.0.0.tgz) beside your application's `package.json`, then install the compiled ESM package.
+Use Node.js 18 or later. From your application directory, install the ESM package from [npm](https://www.npmjs.com/package/@signsecure/sdk/v/1.0.0).
 
 ```bash
-npm install ./signsecure-sdk-1.0.0.tgz
+npm install @signsecure/sdk@1.0.0
 ```
-
-Keep the tarball with your project so `npm ci` can install it on other machines.
 
 ### Install from source
 
