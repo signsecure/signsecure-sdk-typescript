@@ -7,10 +7,10 @@ Set `SIGNSECURE_API_KEY` in the server environment. Use a key issued for the sam
 
 ## Install
 
-Use Node.js 18 or later. From your application directory, install the ESM package from [npm](https://www.npmjs.com/package/@signsecure/sign-pad/v/1.1.0).
+Use Node.js 18 or later. From your application directory, install the ESM package from [npm](https://www.npmjs.com/package/@signsecure/sign-pad/v/1.2.0).
 
 ```bash
-npm install @signsecure/sign-pad@1.1.0
+npm install @signsecure/sign-pad@1.2.0
 ```
 
 Upgrading from `@signsecure/sdk`? Update your imports to `@signsecure/sign-pad`. The exported client and ESM usage are unchanged.
@@ -47,7 +47,7 @@ bound to a single scope. Check `context` for `personal`, `organization` or
 
 ## Send a document
 
-Follow the [full signing example](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.1.0/examples/full-signing-workflow.ts) with a test PDF. Set `SIGNER_EMAIL` to an address you control before running it.
+Follow the [full signing example](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.2.0/examples/full-signing-workflow.ts) with a test PDF. Set `SIGNER_EMAIL` to an address you control before running it.
 Sending can use credits and notify recipients. The upload helper creates a draft,
 then posts the signed form and PDF to storage. Send the draft only after the upload succeeds.
 
@@ -65,7 +65,7 @@ for operations available through REST.
 | `baseUrl`        | `string`                 | `https://api.signpad.signsecure.in/api/v1` | Use `http://localhost:3000/api/v1` for local dev.         |
 | `timeout`        | `number` (ms)            | `30000`                                  | Per-attempt timeout; exceeding it raises `TimeoutError`.    |
 | `maxRetries`     | `number`                 | `2`                                      | Up to 3 total attempts on transient GET failures.               |
-| `userAgent`      | `string`                 | `signsecure-typescript/1.1.0`            | Replaces the default token.                                  |
+| `userAgent`      | `string`                 | `signsecure-typescript/1.2.0`            | Replaces the default token.                                  |
 | `defaultHeaders` | `Record<string,string>`  | `{}`                                     | Applied to API requests. Cannot override `Authorization`. |
 | `fetch`          | `typeof fetch`           | global `fetch`                           | Inject a custom transport for testing.                      |
 
@@ -267,8 +267,21 @@ for await (const envelope of await client.envelopes.list({ status: "pending" }))
 Each attempt has a 30-second timeout by default. The client retries GET requests
 up to twice on transient failures such as HTTP 429, 5xx, timeouts or connection
 errors. A 403 usage limit stops immediately. Writes and PDF uploads are
-attempted once. If a send or launch times out, check for an existing document
-before trying again. Keep the API error's `requestId` for support.
+attempted once. Keep the API error's `requestId` for support.
+
+### Repeat a request safely
+
+A send that times out may still have worked. Give the action a key, and make the
+same call with the same key to repeat it:
+
+```ts
+await client.withIdempotencyKey("order-1042-send").envelopes.send(id);
+```
+
+For 24 hours a repeated `POST` returns the first answer and does nothing new.
+Use one key for one action. Without a key, check for an existing document before
+you try again. See [the error codes](https://docs.signpad.signsecure.in/docs/api-reference#repeat-requests-safely)
+for a key that is still in use or was used for another request.
 
 ## Versioning
 
@@ -277,8 +290,8 @@ is exported as a constant:
 
 ```ts
 import { VERSION, SignSecureClient } from "@signsecure/sign-pad";
-console.log(VERSION);                 // "1.1.0"
-console.log(SignSecureClient.VERSION); // "1.1.0"
+console.log(VERSION);                 // "1.2.0"
+console.log(SignSecureClient.VERSION); // "1.2.0"
 ```
 
 - **Major** — breaking changes to the public API.
@@ -287,8 +300,8 @@ console.log(SignSecureClient.VERSION); // "1.1.0"
 
 Unknown enum values returned by the API are preserved verbatim rather than
 causing errors, so a server adding a new enum member never breaks a released
-SDK. See [CHANGELOG.md](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.1.0/CHANGELOG.md) for release notes.
+SDK. See [CHANGELOG.md](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.2.0/CHANGELOG.md) for release notes.
 
 ## License
 
-[MIT](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.1.0/LICENSE) © SignSecure
+[MIT](https://github.com/signsecure/signsecure-sdk-typescript/blob/v1.2.0/LICENSE) © SignSecure

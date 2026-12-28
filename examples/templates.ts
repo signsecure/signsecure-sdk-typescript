@@ -5,7 +5,13 @@
  * Run with: `SIGNSECURE_API_KEY=signsecure_... npx tsx examples/templates.ts ./nda.pdf`
  */
 import { readFile } from "node:fs/promises";
-import { SignSecureClient } from "@signsecure/sign-pad";
+import { type SignaturePlacement, SignSecureClient } from "@signsecure/sign-pad";
+
+// Where each signature goes, in PDF points from the top left of page 1.
+const signAt = (x: number): SignaturePlacement => ({
+  type: "coordinates",
+  positions: [{ pageNumber: 1, x, y: 600, width: 200, height: 56 }],
+});
 
 async function main(): Promise<void> {
   const pdfPath = process.argv[2] ?? "./nda.pdf";
@@ -19,8 +25,8 @@ async function main(): Promise<void> {
     fileName: "nda.pdf",
     description: "Standard two-party non-disclosure agreement.",
     recipients: [
-      { id: "party_a", name: "Party A", email: "placeholder-a@example.com", role: "signer", order: 1 },
-      { id: "party_b", name: "Party B", email: "placeholder-b@example.com", role: "signer", order: 2 },
+      { id: "party_a", name: "Party A", email: "placeholder-a@example.com", role: "signer", order: 1, signaturePlacement: signAt(48) },
+      { id: "party_b", name: "Party B", email: "placeholder-b@example.com", role: "signer", order: 2, signaturePlacement: signAt(320) },
     ],
     workflow: { mode: "sequential" },
   });

@@ -14,7 +14,12 @@
  * @packageDocumentation
  */
 
-import { type ResolvedConfig, validateWorkspaceId, WORKSPACE_HEADER } from "./config.js";
+import {
+  IDEMPOTENCY_HEADER,
+  type ResolvedConfig,
+  validateWorkspaceId,
+  WORKSPACE_HEADER,
+} from "./config.js";
 import {
   ApiError,
   NetworkError,
@@ -106,6 +111,8 @@ export class Transport {
     // Headers are case-insensitive. Never combine a caller's credential with
     // the configured key or forward it on the public health check.
     let workspaceId = this.config.workspaceId;
+    // The API keeps the answer to a POST only. Other methods are not affected.
+    const idempotencyKey = options.method === "POST" ? this.config.idempotencyKey : undefined;
     for (const key of Object.keys(headers)) {
       const name = key.toLowerCase();
       if (name === WORKSPACE_HEADER.toLowerCase()) {
@@ -113,7 +120,9 @@ export class Transport {
         delete headers[key];
       }
       if (name === "authorization" || name === "x-api-key") delete headers[key];
+      if (idempotencyKey !== undefined && name === IDEMPOTENCY_HEADER.toLowerCase()) delete headers[key];
     }
+    if (idempotencyKey !== undefined) headers[IDEMPOTENCY_HEADER] = idempotencyKey;
     if (hasBody) {
       headers["Content-Type"] = "application/json";
     }

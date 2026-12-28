@@ -52,7 +52,7 @@ export interface SignSecureClientOptions {
 	 */
 	maxRetries?: number;
 	/**
-	 * `User-Agent` base token. Defaults to `signsecure-typescript/1.1.0`. Callers
+	 * `User-Agent` base token. Defaults to `signsecure-typescript/1.2.0`. Callers
 	 * may append a suffix; the base token is always present.
 	 */
 	userAgent?: string;
@@ -88,6 +88,8 @@ export interface ResolvedConfig {
 	defaultHeaders: Record<string, string>;
 	/** The `fetch` implementation to use. */
 	fetchImpl: typeof fetch;
+	/** Set by `client.withIdempotencyKey()`. Sent with every POST. */
+	idempotencyKey?: string;
 }
 
 /**
@@ -113,6 +115,19 @@ export const WORKSPACE_HEADER = "X-SignSecure-Workspace-Id";
 export function validateWorkspaceId(value: string): string {
 	if (typeof value !== "string" || !value || value === "slug:" || /[^\x21-\x7e]|,/.test(value)) {
 		throw new SignSecureError("Expected a workspace ID, slug:<slug>, or personal.");
+	}
+	return value;
+}
+
+/** @internal */
+export const IDEMPOTENCY_HEADER = "Idempotency-Key";
+
+/** Reject a key the API would refuse before anything is sent. */
+export function validateIdempotencyKey(value: string): string {
+	if (typeof value !== "string" || !/^[\x21-\x7e]{1,255}$/.test(value)) {
+		throw new SignSecureError(
+			"An idempotency key must be 1 to 255 letters, digits or symbols, without spaces.",
+		);
 	}
 	return value;
 }

@@ -40,11 +40,18 @@ export type RecipientRole = "signer" | "approver" | "cc";
 
 /**
  * Signature method a recipient must use.
- * - `electronic` / `aadhaar_otp` support text- and coordinate-based placement.
+ * - `electronic`, `aadhaar_otp` and `aadhaar_biometric` support text- and
+ *   coordinate-based placement.
  * - `dsc_usb` requires coordinate-based placement.
- * - `all` lets the signer choose at signing time.
+ * - `all` lets the signer choose at signing time. Use `signatureMethods` to
+ *   limit the choice.
  */
-export type SignatureMethod = "electronic" | "dsc_usb" | "aadhaar_otp" | "all";
+export type SignatureMethod =
+  | "electronic"
+  | "dsc_usb"
+  | "aadhaar_otp"
+  | "aadhaar_biometric"
+  | "all";
 
 /** How a recipient's identity is verified before signing. */
 export type VerificationMethod =

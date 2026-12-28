@@ -1,6 +1,6 @@
 {
 	"name": "@signsecure/sign-pad",
-	"version": "1.1.0",
+	"version": "1.2.0",
 	"description": "Official Sign-Pad SDK for TypeScript and JavaScript by SignSecure \u2014 create envelopes, upload PDFs, manage recipients and form fields, send for signing, and track progress.",
 	"license": "MIT",
 	"author": "SignSecure",
@@ -58,6 +58,6 @@
 	},
 	"sideEffects": false,
 	"devDependencies": {
-		"typescript": "^7.0.2"
+		"typescript": "^7.1.2"
 	}
 }

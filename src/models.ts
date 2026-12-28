@@ -138,6 +138,11 @@ export interface RecipientInput {
 	role?: RecipientRole;
 	/** Signature method this recipient must use. */
 	signatureMethod?: SignatureMethod;
+	/**
+	 * The methods the signer can choose from, each listed once. Use it with
+	 * `signatureMethod: "all"`.
+	 */
+	signatureMethods?: Exclude<SignatureMethod, "all">[];
 	/** Identity verification method for this recipient. */
 	verificationMethod?: VerificationMethod;
 	/** Optional Aadhaar signer identity matching rule (for Aadhaar OTP signers). */
@@ -171,6 +176,8 @@ export interface Recipient {
 	status: OpenEnum<RecipientStatus>;
 	/** Signature method assigned to this recipient. */
 	signatureMethod: OpenEnum<SignatureMethod>;
+	/** The methods this recipient can choose from, or `null` when not limited. */
+	signatureMethods?: OpenEnum<SignatureMethod>[] | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -1074,6 +1081,11 @@ export interface WorkflowParticipant {
 	role?: "signer" | "approver" | "cc";
 	order: number;
 	signatureMethod?: SignatureMethod;
+	/**
+	 * The methods the signer can choose from, each listed once. Use it with
+	 * `signatureMethod: "all"`.
+	 */
+	signatureMethods?: Exclude<SignatureMethod, "all">[];
 	verificationMethod?: VerificationMethod;
 	required?: boolean;
 }

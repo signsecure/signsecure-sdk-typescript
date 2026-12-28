@@ -4,7 +4,12 @@
  * @packageDocumentation
  */
 
-import { resolveConfig, type ResolvedConfig, type SignSecureClientOptions } from "./config.js";
+import {
+  resolveConfig,
+  validateIdempotencyKey,
+  type ResolvedConfig,
+  type SignSecureClientOptions,
+} from "./config.js";
 import { Transport } from "./transport.js";
 import { VERSION } from "./version.js";
 import {
@@ -40,7 +45,7 @@ import {
  * ```
  */
 export class SignSecureClient {
-  /** The SDK semantic version (`1.1.0`), mirrored from {@link VERSION}. */
+  /** The SDK semantic version (`1.2.0`), mirrored from {@link VERSION}. */
   public static readonly VERSION = VERSION;
 
   /** Fully-resolved, validated configuration for this client. */
@@ -92,6 +97,27 @@ export class SignSecureClient {
     this.templates = new TemplatesResource(this.transport, this.config);
     this.credits = new CreditsResource(this.transport);
     this.workflows = new WorkflowsResource(this.transport);
+  }
+
+  /**
+   * A client that sends `Idempotency-Key` with every POST, so the same call can
+   * be repeated safely for 24 hours. A repeated request gets the first answer
+   * and does nothing new. Use one key for one action, such as sending one
+   * document, and keep it until that action has succeeded.
+   *
+   * @example
+   * ```ts
+   * await client.withIdempotencyKey("order-1042-send").envelopes.send(id);
+   * ```
+   *
+   * @param key 1 to 255 letters, digits or symbols, without spaces.
+   * @throws {import("./errors.js").SignSecureError} when the key is invalid.
+   */
+  public withIdempotencyKey(key: string): SignSecureClient {
+    const { fetchImpl, ...options } = this.config;
+    const client = new SignSecureClient({ ...options, fetch: fetchImpl });
+    client.config.idempotencyKey = validateIdempotencyKey(key);
+    return client;
   }
 
   /** The base URL this client sends requests to. */
